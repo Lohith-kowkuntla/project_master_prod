@@ -1,0 +1,43 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ProjectMasterViewer",
+      "description": "ProjectMasterViewer"
+    },
+    {
+      "name": "$XSAPPNAME.ProjectMasterManage",
+      "description": "ProjectMasterManage"
+    },
+    {
+      "name": "$XSAPPNAME.ProjectMasterAdmin",
+      "description": "ProjectMasterAdmin"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "ProjectMasterViewer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.ProjectMasterViewer"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "ProjectMasterManage",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.ProjectMasterManage"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "ProjectMasterAdmin",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.ProjectMasterAdmin"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

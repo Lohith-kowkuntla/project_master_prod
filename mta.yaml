@@ -1,0 +1,168 @@
+_schema-version: 3.3.0
+ID: BTP-hpbuysell_mdm_projmstr
+description: A simple CAP project.
+version: 2.0.0
+modules:
+  - name: BTP-hpbuysell_mdm_projmstr-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: BTP-hpbuysell_mdm_projmstr-auth
+      - name: BTP-hpbuysell_mdm_projmstr-destination
+      - name: ust-portfolio-db
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+  - name: BTP-hpbuysell_mdm_projmstr-app-deployer
+    type: com.sap.application.content
+    path: gen
+    requires:
+      - name: BTP-hpbuysell_mdm_projmstr-auth
+      - name: srv-api
+      - name: BTP-hpbuysell_mdm_projmstr-html5-repo-host
+        parameters:
+          config:
+            HTML5Runtime_enabled: true
+          content-target: true
+    parameters:
+      config:
+        destinations:
+          - Authentication: NoAuthentication
+            HTML5.DynamicDestination: true
+            HTML5.ForwardAuthToken: true
+            Name: srv-api
+            ProxyType: Internet
+            Type: HTTP
+            URL: ~{srv-api/srv-url}
+    build-parameters:
+      build-result: app/
+      requires:
+        - artifacts:
+            - hpbuysellmdmprojmstr.zip
+          name: hpbuysellmdmprojmstr
+          target-path: app/
+  - name: BTP-hpbuysell_mdm_projmstr-destinations
+    type: com.sap.application.content
+    requires:
+      - name: BTP-hpbuysell_mdm_projmstr-auth
+        parameters:
+          service-key:
+            name: BTP-hpbuysell_mdm_projmstr-auth-key
+      - name: BTP-hpbuysell_mdm_projmstr-html5-repo-host
+        parameters:
+          service-key:
+            name: BTP-hpbuysell_mdm_projmstr-html5-repo-host-key
+      - name: srv-api
+      - name: BTP-hpbuysell_mdm_projmstr-destination
+        parameters:
+          content-target: true
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: BTP-hpbuysell_mdm_projmstr-html5-repository
+              ServiceInstanceName: BTP-hpbuysell_mdm_projmstr-html5-repo-host
+              ServiceKeyName: BTP-hpbuysell_mdm_projmstr-html5-repo-host-key
+              sap.cloud.service: BTPhpbuysell_mdm_projmstr.service
+            - Authentication: OAuth2UserTokenExchange
+              Name: BTP-hpbuysell_mdm_projmstr-auth
+              ServiceInstanceName: BTP-hpbuysell_mdm_projmstr-auth
+              ServiceKeyName: BTP-hpbuysell_mdm_projmstr-auth-key
+              sap.cloud.service: BTPhpbuysell_mdm_projmstr.service
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+  - name: hpbuysellmdmprojmstr
+    type: html5
+    path: app/projmstr
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+
+  - name: BTP-hpbuysell_mdm_projmstr-postgres-deployer
+    type: nodejs
+    path: gen/pg
+    parameters:
+      buildpack: nodejs_buildpack
+      no-route: true
+      no-start: true
+      tasks:
+        - name: deploy-to-postgresql
+          command: npm start
+    requires:
+      - name: ust-portfolio-db
+resources:
+  - name: BTP-hpbuysell_mdm_projmstr-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        oauth2-configuration:
+          credential-types:
+            - binding-secret
+            - x509
+        role-collections:
+          - description: generated
+            name: ProjectMasterViewer (BTP-hpbuysell_mdm_projmstr ${org}-${space})
+            role-template-references:
+              - $XSAPPNAME.ProjectMasterViewer
+          - description: generated
+            name: ProjectMasterManage (BTP-hpbuysell_mdm_projmstr ${org}-${space})
+            role-template-references:
+              - $XSAPPNAME.ProjectMasterManage
+          - description: generated
+            name: ProjectMasterAdmin (BTP-hpbuysell_mdm_projmstr ${org}-${space})
+            role-template-references:
+              - $XSAPPNAME.ProjectMasterAdmin
+        tenant-mode: dedicated
+        xsappname: BTP-hpbuysell_mdm_projmstr-${org}-${space}
+      path: ./xs-security.json
+      service: xsuaa
+      service-plan: application
+  - name: BTP-hpbuysell_mdm_projmstr-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+            existing_destinations_policy: update
+      service: destination
+      service-plan: lite
+    requires:
+      - name: srv-api
+  - name: BTP-hpbuysell_mdm_projmstr-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: ust-portfolio-db
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: postgresql-db
+      service-plan: free
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

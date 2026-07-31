@@ -1,0 +1,681 @@
+@server=http://localhost:5010
+@username=manager
+@password=
+
+
+### ProjectMaster
+# @name ProjectMaster_GET
+GET {{server}}/odata/v4/project-master/ProjectMaster
+Authorization: Basic {{username}}:{{password}}
+
+
+### ProjectMaster Drafts GET
+# @name ProjectMaster_Drafts_GET
+GET {{server}}/odata/v4/project-master/ProjectMaster?$filter=(IsActiveEntity eq false)
+Authorization: Basic {{username}}:{{password}}
+
+
+### ProjectMaster Draft POST
+# @name ProjectMaster_Draft_POST
+POST {{server}}/odata/v4/project-master/ProjectMaster
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "wbsElement": "W40000001",
+  "salesDocument": "1740000001",
+  "customer": "0501999999",
+  "supplierCode": "0100099999",
+  "hpPartNumber": "PTEST000000000001",
+
+  "EDIBTPMigrationStartDate": "2026-07-21",
+  "wbsDescription": "Project Master Test Record",
+  "purchasingDocumentNumber": "1200009999",
+  "customerDescription": "HP Test Customer",
+  "companyCode": "US01",
+  "supplierDescription": "HP Test Supplier",
+  "materialDescription": "HP EliteBook Test Part",
+  "shipTo": "0260999999",
+  "lastModifiedDate": "2026-07-21T10:00:00Z",
+  "customerPartNumber": "CP-000001",
+  "supplierPartNumber": "SP-000001",
+  "purchasingOrganization": "US01",
+  "salesOrganization": "USSO",
+  "carrierSo": "CARSO001",
+  "carrierPo": "CARPO001",
+  "termsOfPayment": "NT30",
+  "toleranceKey": "X",
+  "incotermsSoTermsOfDelivery": "FCA",
+  "incotermsSoDeliveryPlace": "Austin",
+  "incotermsPoTermsOfDelivery": "FCA",
+  "incotermsPoDeliveryPlace": "Dallas",
+  "billTo": "0501999999",
+  "payer": "0501999999",
+  "soReqBlock": "N",
+  "soPoAutomation": "Y",
+  "inboundProcessingMethod": "A",
+  "contractDocumentItem": "0010",
+  "businessModel": "B2B",
+  "shippingMethodSales": "AIR",
+  "countryKey": "USA",
+  "reasonForRejectionOfSalesDocument": null,
+  "minimumOrderQuantity": 10.000,
+  "multipleOrderQuantityMarcBstrf": 10.000,
+  "transitTime": 5,
+  "projectPlannedStartDate": "2026-08-01",
+  "projectPlannedFinishDate": "2027-08-01",
+  "outboundProcessingMethod": "A",
+  "poBlanketIndicator": "No",
+  "soBlanketIndicator": "No",
+  "unitOfWeight": "EA",
+  "ediPoOutIndicator": true,
+  "sourceListRecordValidFrom": "2026-08-01",
+  "sourceListRecordValidTo": "2028-08-01",
+  "preferredSupplier": "Y",
+  "purchasingGroup": "P01",
+  "shippingType": "ZF",
+
+  "currencyKey": 100.50,
+  "currencyKey_code": "USD",
+
+  "termsOfPaymentKey": "NT30",
+  "shipFromCode": "0100099999",
+  "legalContractNumber": "LCN20260001",
+  "startOfValidityPeriod": "2026-08-01T00:00:00Z",
+  "htsFromAndEccnAreRequired": "Y",
+  "priceUnit": 1,
+  "materialPoText": "Test Material PO Text",
+  "incoTermRevisionPurchasing": "2020",
+  "generalItemText": "General Test Item",
+  "businessArea": "1000",
+  "storageLocation": "0001",
+  "hpRmaCoordinator": "6000000001",
+  "plant": "PL01",
+  "accountNumberOfSupplier": "ACC000001",
+
+  "packingList": "Y",
+  "invoiceForCustomsPurposes": "Y",
+  "hpIsEor": "N",
+  "hpIsIor": "N",
+
+  "salesGroup": "SG01",
+
+  "netValueOfTheSalesDocumentInDocumentCurrency": 2500.75,
+  "netValueOfTheSalesDocumentInDocumentCurrency_code": "USD",
+
+  "customerNumber": "CUST100001",
+  "documentDate": "2026-07-21",
+  "soPricingPolicy": "C",
+  "unlimitedToleranceForOutboundGi": "N",
+  "incoTermRevisionSales": "202",
+  "hpSalesOrganization": "USSO",
+  "salesUnit": "EA"
+}
+
+### Result from POST request above
+@draftID={{ProjectMaster_Draft_POST.response.body.$.wbsElement}}
+
+
+### ProjectMaster Draft PATCH
+# @name ProjectMaster_Draft_Patch
+PATCH {{server}}/odata/v4/project-master/ProjectMaster(wbsElement={{draftID}},IsActiveEntity=false)
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "salesDocument": "r-24886522",
+  "customer": "r-24886522",
+  "supplierCode": "r-24886522",
+  "hpPartNumber": "ectMaster-24886522",
+  "EDIBTPMigrationStartDate": "2012-06-10",
+  "wbsDescription": "wbsDescription-24886522",
+  "purchasingDocumentNumber": "r-24886522",
+  "customerDescription": "customerDescription-24886522",
+  "companyCode": "6522",
+  "supplierDescription": "supplierDescription-24886522",
+  "materialDescription": "materialDescription-24886522",
+  "shipTo": "o-24886522",
+  "lastModifiedDate": "2002-12-18T00:00:00.000Z",
+  "customerPartNumber": "customerPartNumber-24886522",
+  "supplierPartNumber": "supplierPartNumber-24886522",
+  "purchasingOrganization": "6522",
+  "salesOrganization": "6522",
+  "carrierSo": "o-24886522",
+  "carrierPo": "o-24886522",
+  "termsOfPayment": "6522",
+  "toleranceKey": "2",
+  "incotermsSoTermsOfDelivery": "522",
+  "incotermsSoDeliveryPlace": "otermsSoDeliveryPlace-24886522",
+  "incotermsPoTermsOfDelivery": "522",
+  "incotermsPoDeliveryPlace": "otermsPoDeliveryPlace-24886522",
+  "billTo": "o-24886522",
+  "payer": "r-24886522",
+  "soReqBlock": "22",
+  "soPoAutomation": "22",
+  "inboundProcessingMethod": "2",
+  "contractDocumentItem": "6522",
+  "businessModel": "l-24886522",
+  "shippingMethodSales": "s-24886522",
+  "countryKey": "522",
+  "reasonForRejectionOfSalesDocument": "22",
+  "minimumOrderQuantity": 3932214029.393,
+  "multipleOrderQuantityMarcBstrf": 176477074.234,
+  "transitTime": 61230,
+  "projectPlannedStartDate": "2023-01-15",
+  "projectPlannedFinishDate": "2011-03-01",
+  "outboundProcessingMethod": "2",
+  "poBlanketIndicator": "6522",
+  "soBlanketIndicator": "6522",
+  "unitOfWeight": "522",
+  "ediPoOutIndicator": true,
+  "sourceListRecordValidFrom": "2022-07-30",
+  "sourceListRecordValidTo": "2000-08-15",
+  "preferredSupplier": "2",
+  "purchasingGroup": "522",
+  "shippingType": "22",
+  "currencyKey": {
+    "code": "498"
+  },
+  "termsOfPaymentKey": "6522",
+  "shipFromCode": "e-24886522",
+  "legalContractNumber": "legalContractNumber-24886522",
+  "startOfValidityPeriod": "2010-06-06T00:00:00.000Z",
+  "htsFromAndEccnAreRequired": "2",
+  "priceUnit": 17706,
+  "materialPoText": "materialPoText-24886522",
+  "incoTermRevisionPurchasing": "nPurchasing-24886522",
+  "generalItemText": "generalItemText-24886522",
+  "businessArea": "6522",
+  "storageLocation": "6522",
+  "hpRmaCoordinator": "r-24886522",
+  "plant": "6522",
+  "accountNumberOfSupplier": "r-24886522",
+  "packingList": true,
+  "invoiceForCustomsPurposes": true,
+  "hpIsEor": true,
+  "hpIsIor": true,
+  "salesGroup": "6522",
+  "netValueOfTheSalesDocumentInDocumentCurrency": {
+    "code": "498"
+  },
+  "customerNumber": "customerNumber-24886522",
+  "documentDate": "2022-05-27",
+  "soPricingPolicy": "22",
+  "unlimitedToleranceForOutboundGi": "2",
+  "incoTermRevisionSales": "522",
+  "hpSalesOrganization": "6522",
+  "salesUnit": "522"
+}
+
+
+### ProjectMaster Draft Prepare
+# @name ProjectMaster_Draft_Prepare
+# POST {{server}}/odata/v4/project-master/ProjectMaster(wbsElement={{draftID}},IsActiveEntity=false)/ProjectMasterService.draftPrepare
+# Content-Type: application/json
+# Authorization: Basic {{username}}:{{password}}
+
+### ProjectMaster Draft Activate
+POST {{server}}/odata/v4/project-master/ProjectMaster(wbsElement='W40000001',salesDocument='1740000001',customer='0501999999',supplierCode='0100099999',hpPartNumber='PTEST000000000001',IsActiveEntity=false)/ProjectMasterService.draftPrepare
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+{}
+
+{}
+
+
+### ProjectMaster Draft Activate
+# @name ProjectMaster_Draft_Activate
+# POST {{server}}/odata/v4/project-master/ProjectMaster(wbsElement={{draftID}},IsActiveEntity=false)/ProjectMasterService.draftActivate
+# Content-Type: application/json
+# Authorization: Basic {{username}}:{{password}}
+
+# {}
+
+### ProjectMaster Draft Activate
+POST {{server}}/odata/v4/project-master/ProjectMaster(
+wbsElement='W40000001',
+salesDocument='1740000001',
+customer='0501999999',
+supplierCode='0100099999',
+hpPartNumber='PTEST000000000001',
+IsActiveEntity=false
+)/ProjectMasterService.draftActivate
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}
+
+
+### Currencies
+# @name Currencies_GET
+GET {{server}}/odata/v4/project-master/Currencies
+Authorization: Basic {{username}}:{{password}}
+
+
+### auth
+# @name auth_GET
+GET {{server}}/odata/v4/project-master/auth
+Authorization: Basic {{username}}:{{password}}
+
+
+### wbsElementVH
+# @name wbsElementVH_GET
+GET {{server}}/odata/v4/project-master/wbsElementVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### wbsElementVH
+# @name wbsElementVH_POST
+POST {{server}}/odata/v4/project-master/wbsElementVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "wbsElement": "H-29192588"
+}
+
+
+### wbsElementVH
+# @name wbsElementVH_PATCH
+PATCH {{server}}/odata/v4/project-master/wbsElementVH/H-29192588
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "wbsElement": "H-29192588"
+}
+
+
+### wbsElementVH
+# @name wbsElementVH_DELETE
+DELETE {{server}}/odata/v4/project-master/wbsElementVH/H-29192588
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### projectDescriptionVH
+# @name projectDescriptionVH_GET
+GET {{server}}/odata/v4/project-master/projectDescriptionVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### projectDescriptionVH
+# @name projectDescriptionVH_POST
+POST {{server}}/odata/v4/project-master/projectDescriptionVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "wbsDescription": "projectDescriptionVH-21549707"
+}
+
+
+### projectDescriptionVH
+# @name projectDescriptionVH_PATCH
+PATCH {{server}}/odata/v4/project-master/projectDescriptionVH/projectDescriptionVH-21549707
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "wbsDescription": "projectDescriptionVH-21549707"
+}
+
+
+### projectDescriptionVH
+# @name projectDescriptionVH_DELETE
+DELETE {{server}}/odata/v4/project-master/projectDescriptionVH/projectDescriptionVH-21549707
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### salesDocumentVH
+# @name salesDocumentVH_GET
+GET {{server}}/odata/v4/project-master/salesDocumentVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### salesDocumentVH
+# @name salesDocumentVH_POST
+POST {{server}}/odata/v4/project-master/salesDocumentVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "salesDocument": "VH-8798636"
+}
+
+
+### salesDocumentVH
+# @name salesDocumentVH_PATCH
+PATCH {{server}}/odata/v4/project-master/salesDocumentVH/VH-8798636
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "salesDocument": "VH-8798636"
+}
+
+
+### salesDocumentVH
+# @name salesDocumentVH_DELETE
+DELETE {{server}}/odata/v4/project-master/salesDocumentVH/VH-8798636
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### customerVH
+# @name customerVH_GET
+GET {{server}}/odata/v4/project-master/customerVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### customerVH
+# @name customerVH_POST
+POST {{server}}/odata/v4/project-master/customerVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer": "H-23039968"
+}
+
+
+### customerVH
+# @name customerVH_PATCH
+PATCH {{server}}/odata/v4/project-master/customerVH/H-23039968
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customer": "H-23039968"
+}
+
+
+### customerVH
+# @name customerVH_DELETE
+DELETE {{server}}/odata/v4/project-master/customerVH/H-23039968
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### shipToVH
+# @name shipToVH_GET
+GET {{server}}/odata/v4/project-master/shipToVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### shipToVH
+# @name shipToVH_POST
+POST {{server}}/odata/v4/project-master/shipToVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "shipTo": "VH-8500010"
+}
+
+
+### shipToVH
+# @name shipToVH_PATCH
+PATCH {{server}}/odata/v4/project-master/shipToVH/VH-8500010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "shipTo": "VH-8500010"
+}
+
+
+### shipToVH
+# @name shipToVH_DELETE
+DELETE {{server}}/odata/v4/project-master/shipToVH/VH-8500010
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### companyCodeVH
+# @name companyCodeVH_GET
+GET {{server}}/odata/v4/project-master/companyCodeVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### companyCodeVH
+# @name companyCodeVH_POST
+POST {{server}}/odata/v4/project-master/companyCodeVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "companyCode": "3328"
+}
+
+
+### companyCodeVH
+# @name companyCodeVH_PATCH
+PATCH {{server}}/odata/v4/project-master/companyCodeVH/3328
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "companyCode": "3328"
+}
+
+
+### companyCodeVH
+# @name companyCodeVH_DELETE
+DELETE {{server}}/odata/v4/project-master/companyCodeVH/3328
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### supplierCodeVH
+# @name supplierCodeVH_GET
+GET {{server}}/odata/v4/project-master/supplierCodeVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### supplierCodeVH
+# @name supplierCodeVH_POST
+POST {{server}}/odata/v4/project-master/supplierCodeVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "supplierCode": "H-11852711"
+}
+
+
+### supplierCodeVH
+# @name supplierCodeVH_PATCH
+PATCH {{server}}/odata/v4/project-master/supplierCodeVH/H-11852711
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "supplierCode": "H-11852711"
+}
+
+
+### supplierCodeVH
+# @name supplierCodeVH_DELETE
+DELETE {{server}}/odata/v4/project-master/supplierCodeVH/H-11852711
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### hpPartNumberVH
+# @name hpPartNumberVH_GET
+GET {{server}}/odata/v4/project-master/hpPartNumberVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### hpPartNumberVH
+# @name hpPartNumberVH_POST
+POST {{server}}/odata/v4/project-master/hpPartNumberVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "hpPartNumber": "tNumberVH-22741607"
+}
+
+
+### hpPartNumberVH
+# @name hpPartNumberVH_PATCH
+PATCH {{server}}/odata/v4/project-master/hpPartNumberVH/tNumberVH-22741607
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "hpPartNumber": "tNumberVH-22741607"
+}
+
+
+### hpPartNumberVH
+# @name hpPartNumberVH_DELETE
+DELETE {{server}}/odata/v4/project-master/hpPartNumberVH/tNumberVH-22741607
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### materialDescriptionVH
+# @name materialDescriptionVH_GET
+GET {{server}}/odata/v4/project-master/materialDescriptionVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### materialDescriptionVH
+# @name materialDescriptionVH_POST
+POST {{server}}/odata/v4/project-master/materialDescriptionVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "materialDescription": "materialDescriptionVH-1118091"
+}
+
+
+### materialDescriptionVH
+# @name materialDescriptionVH_PATCH
+PATCH {{server}}/odata/v4/project-master/materialDescriptionVH/materialDescriptionVH-1118091
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "materialDescription": "materialDescriptionVH-1118091"
+}
+
+
+### materialDescriptionVH
+# @name materialDescriptionVH_DELETE
+DELETE {{server}}/odata/v4/project-master/materialDescriptionVH/materialDescriptionVH-1118091
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### customerPartNumberVH
+# @name customerPartNumberVH_GET
+GET {{server}}/odata/v4/project-master/customerPartNumberVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### customerPartNumberVH
+# @name customerPartNumberVH_POST
+POST {{server}}/odata/v4/project-master/customerPartNumberVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customerPartNumber": "customerPartNumberVH-12891315"
+}
+
+
+### customerPartNumberVH
+# @name customerPartNumberVH_PATCH
+PATCH {{server}}/odata/v4/project-master/customerPartNumberVH/customerPartNumberVH-12891315
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "customerPartNumber": "customerPartNumberVH-12891315"
+}
+
+
+### customerPartNumberVH
+# @name customerPartNumberVH_DELETE
+DELETE {{server}}/odata/v4/project-master/customerPartNumberVH/customerPartNumberVH-12891315
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### businessModelVH
+# @name businessModelVH_GET
+GET {{server}}/odata/v4/project-master/businessModelVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### businessModelVH
+# @name businessModelVH_POST
+POST {{server}}/odata/v4/project-master/businessModelVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "businessModel": "VH-9843809"
+}
+
+
+### businessModelVH
+# @name businessModelVH_PATCH
+PATCH {{server}}/odata/v4/project-master/businessModelVH/VH-9843809
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "businessModel": "VH-9843809"
+}
+
+
+### businessModelVH
+# @name businessModelVH_DELETE
+DELETE {{server}}/odata/v4/project-master/businessModelVH/VH-9843809
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### storageLocationVH
+# @name storageLocationVH_GET
+GET {{server}}/odata/v4/project-master/storageLocationVH
+Authorization: Basic {{username}}:{{password}}
+
+
+### storageLocationVH
+# @name storageLocationVH_POST
+POST {{server}}/odata/v4/project-master/storageLocationVH
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "storageLocation": "7791"
+}
+
+
+### storageLocationVH
+# @name storageLocationVH_PATCH
+PATCH {{server}}/odata/v4/project-master/storageLocationVH/7791
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "storageLocation": "7791"
+}
+
+
+### storageLocationVH
+# @name storageLocationVH_DELETE
+DELETE {{server}}/odata/v4/project-master/storageLocationVH/7791
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
